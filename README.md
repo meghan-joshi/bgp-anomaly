@@ -4,7 +4,7 @@ An unsupervised anomaly detection system that ingests real BGP routing data, eng
 
 ## Why I Built This
 
-At Azure Local, fabric observability is everything. NFC health metrics depend on stable routing — when BGP prefixes flap or get hijacked, it cascades into connectivity failures that look like application bugs. I built this to demonstrate how you can take raw Internet routing data and surface the prefixes that are behaving abnormally, the same way you'd monitor internal fabric health. The techniques here (feature engineering on route updates, unsupervised anomaly detection) translate directly to detecting instability in datacenter BGP fabrics.
+BGP is the backbone of Internet routing, yet most monitoring stops at "is the session up." I wanted to go deeper — take raw routing data and surface the prefixes that are actually behaving abnormally. The techniques here (feature engineering on route updates, unsupervised anomaly detection) translate directly to detecting instability in any production network fabric.
 
 ## What Is BGP and Why Does Instability Matter?
 
