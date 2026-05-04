@@ -1,14 +1,14 @@
 # BGP Route Instability Predictor
 
-An unsupervised anomaly detection system that ingests real BGP routing data, engineers behavioral features per prefix, and flags unstable routes using an isolation forest — with optional LLM-powered explanations for each flagged anomaly.
+An unsupervised anomaly detection system that ingests real BGP routing data, engineers behavioral features per prefix, and flags unstable routes using an isolation forest, with optional LLM-powered explanations for each flagged anomaly.
 
 ## Why I Built This
 
-BGP is the backbone of Internet routing, yet most monitoring stops at "is the session up." I wanted to go deeper — take raw routing data and surface the prefixes that are actually behaving abnormally. The techniques here (feature engineering on route updates, unsupervised anomaly detection) translate directly to detecting instability in any production network fabric.
+BGP is the backbone of Internet routing, yet most monitoring stops at "is the session up." I wanted to go deeper: take raw routing data and surface the prefixes that are actually behaving abnormally. The techniques here (feature engineering on route updates, unsupervised anomaly detection) translate directly to detecting instability in any production network fabric.
 
 ## What Is BGP and Why Does Instability Matter?
 
-BGP (Border Gateway Protocol) is how autonomous systems on the Internet agree on how to reach IP prefixes. When a prefix is "unstable" — rapidly announced and withdrawn, advertised from multiple unexpected origins, or routed through unusually long paths — it can indicate a route hijack, a misconfiguration, or a failing link. Detecting this early prevents traffic blackholing and data exfiltration.
+BGP (Border Gateway Protocol) is how autonomous systems on the Internet agree on how to reach IP prefixes. When a prefix is "unstable" (rapidly announced and withdrawn, advertised from multiple unexpected origins, or routed through unusually long paths) it can indicate a route hijack, a misconfiguration, or a failing link. Detecting this early prevents traffic blackholing and data exfiltration.
 
 ## Quick Start
 
@@ -56,16 +56,16 @@ From a 15-minute RouteViews updates file:
 - **4,928** unique prefixes observed
 - **247** prefixes flagged as anomalous (5%)
 
-Top anomalies show high churn ratios (>15% of updates are withdrawals) and extremely elevated announcement counts — classic indicators of route flapping.
+Top anomalies show high churn ratios (>15% of updates are withdrawals) and extremely elevated announcement counts, classic indicators of route flapping.
 
 ## What I'd Do Next
 
-1. **Supervised model with labeled hijack data** — RIPE RIS has historical confirmed hijack events; train a classifier on those labels for precision
-2. **RPKI validation integration** — cross-reference flagged prefixes against ROA (Route Origin Authorization) data to confirm unauthorized origins
-3. **Streaming via Kafka** — replace batch MRT parsing with a real-time BGP feed (e.g., OpenBMP → Kafka → feature pipeline) for continuous monitoring
-4. **Multi-window trend analysis** — compare a prefix's behavior across 1hr/6hr/24hr windows to distinguish transient flaps from persistent instability
-5. **Alert integration** — pipe flagged prefixes into PagerDuty/Teams with the LLM explanation as context
+1. **Supervised model with labeled hijack data**: RIPE RIS has historical confirmed hijack events; train a classifier on those labels for precision
+2. **RPKI validation integration**: cross-reference flagged prefixes against ROA (Route Origin Authorization) data to confirm unauthorized origins
+3. **Streaming via Kafka**: replace batch MRT parsing with a real-time BGP feed (e.g., OpenBMP to Kafka to feature pipeline) for continuous monitoring
+4. **Multi-window trend analysis**: compare a prefix's behavior across 1hr/6hr/24hr windows to distinguish transient flaps from persistent instability
+5. **Alert integration**: pipe flagged prefixes into PagerDuty/Teams with the LLM explanation as context
 
 ## Data Source
 
-[RouteViews Archive](http://archive.routeviews.org/bgpdata/) — publicly available MRT dumps of BGP routing tables and updates from multiple vantage points. No authentication required.
+[RouteViews Archive](http://archive.routeviews.org/bgpdata/): publicly available MRT dumps of BGP routing tables and updates from multiple vantage points. No authentication required.
