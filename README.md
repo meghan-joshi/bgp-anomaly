@@ -58,6 +58,12 @@ From a 15-minute RouteViews updates file:
 
 Top anomalies show high churn ratios (>15% of updates are withdrawals) and extremely elevated announcement counts, classic indicators of route flapping.
 
+### Anomaly Scatter Plot
+![Scatter plot of churn ratio vs origin AS diversity](outputs/scatter_anomalies.png)
+
+### Top 20 Anomalous Prefixes
+![Bar chart of top 20 most anomalous prefixes](outputs/top20_anomalies.png)
+
 ## What I'd Do Next
 
 1. **Supervised model with labeled hijack data**: RIPE RIS has historical confirmed hijack events; train a classifier on those labels for precision
